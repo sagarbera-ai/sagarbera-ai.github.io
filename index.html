@@ -297,8 +297,8 @@ main{position:relative;z-index:1}
       <label for="f-name">Your name<input id="f-name" required autocomplete="name"></label>
       <label for="f-mail">Email<input id="f-mail" type="email" required autocomplete="email"></label>
       <label for="f-msg">Message<textarea id="f-msg" required placeholder="Tell me a little about what you have in mind"></textarea></label>
-      <button class="btn mag" type="submit">Prepare message →</button>
-      <p id="sent">Your message is copied — paste it into an email to berasagar81@gmail.com.</p>
+      <button class="btn mag" type="submit">Send message →</button>
+      <p id="sent">Your email app should open with the message ready — just press Send. If nothing opened, email berasagar81@gmail.com.</p>
     </form>
   </div>
 </section>
@@ -398,9 +398,11 @@ if(fine&&!still){
 
 /* contact */
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('berasagar81@gmail.com');$('#copied').textContent='Copied ✓'}catch{$('#copied').textContent='Select to copy'}setTimeout(()=>$('#copied').textContent='Copy email',2000)};
-$('#form').onsubmit=async e=>{e.preventDefault();
-  const txt=`Hi Sagar,\n\n${$('#f-msg').value}\n\n— ${$('#f-name').value} (${$('#f-mail').value})`;
-  try{await navigator.clipboard.writeText(txt)}catch{$('#sent').textContent='Thanks! Please email this message to berasagar81@gmail.com.'}
+$('#form').onsubmit=e=>{e.preventDefault();
+  const name=$('#f-name').value.trim(), from=$('#f-mail').value.trim();
+  const body=`Hi Sagar,\n\n${$('#f-msg').value}\n\n— ${name} (${from})`;
+  const subject=`Message from ${name} via your website`;
+  location.href='mailto:berasagar81@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   $('#sent').style.display='block'};
 
 /* dot field */
